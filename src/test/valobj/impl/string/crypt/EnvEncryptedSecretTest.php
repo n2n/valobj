@@ -170,18 +170,18 @@ class EnvEncryptedSecretTest extends TestCase {
 		}
 	}
 
-	function testInvalidNonceEncodingPropagatesFromDecryptor(): void {
-		$this->expectException(\InvalidArgumentException::class);
+	function testInvalidNonceEncodingIsRejected(): void {
+		$this->expectException(IllegalValueException::class);
 		EnvEncryptedSecret::checkedFrom('{"nonce":"%%%","tag":"aA==","ciphertext":"aA=="}');
 	}
 
-	function testInvalidTagEncodingPropagatesFromDecryptor(): void {
-		$this->expectException(\InvalidArgumentException::class);
+	function testInvalidTagEncodingIsRejected(): void {
+		$this->expectException(IllegalValueException::class);
 		EnvEncryptedSecret::checkedFrom('{"nonce":"aA==","tag":"%%%","ciphertext":"aA=="}');
 	}
 
-	function testInvalidCiphertextEncodingPropagatesFromDecryptor(): void {
-		$this->expectException(\InvalidArgumentException::class);
+	function testInvalidCiphertextEncodingIsRejected(): void {
+		$this->expectException(IllegalValueException::class);
 		EnvEncryptedSecret::checkedFrom('{"nonce":"aA==","tag":"aA==","ciphertext":"%%%"}');
 	}
 
